@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma Ceremonia Cívica</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #f8f6f1;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f6f1;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: white;
+      overflow: hidden;
+      display: block;
+    }
+
+    /* Página 1 - Invitación */
+    .page-invitation {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, #f0e6f6 0%, #e8d5f2 50%, #f5e8f8 100%);
+      position: absolute;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      animation: pageFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transform-origin: left center;
+    }
+
+    .page-invitation.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .page-invitation::before {
+      display: none;
+    }
+
+    .page-invitation::after {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pageFlipIn {
+      0% {
+        opacity: 0;
+        transform: rotateY(-90deg);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg);
+      }
+    }
+
+    .ribbon-top {
+      position: static;
+      height: auto;
+      background: transparent;
+      border-bottom: 2px solid #c41e3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 16px;
+      padding: 12px 0;
+      box-shadow: none;
+      z-index: 10;
+      margin-bottom: 20px;
+      animation: slideDownRibbon 0.8s ease-out;
+    }
+
+    .ribbon-bottom {
+      position: static;
+      height: auto;
+      background: transparent;
+      border-top: 2px solid #c41e3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 16px;
+      padding: 12px 0;
+      box-shadow: none;
+      z-index: 10;
+      margin-top: 20px;
+      animation: slideUpRibbon 0.8s ease-out;
+    }
+
+    @keyframes slideDownRibbon {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUpRibbon {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .invitation-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 0;
+    }
+
+    .invitation-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #c41e3a;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .invitation-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      text-align: justify;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #666;
+      font-style: italic;
+      margin-top: 40px;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .decorative-element {
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c41e3a, transparent);
+      margin: 20px 0;
+      animation: scaleIn 0.8s ease-out 0.3s both;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Página 2 - Desarrollo */
+    .page-program {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, #e8f5f9 0%, #d4ebf7 50%, #c8e6f5 100%);
+      position: absolute;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow-y: auto;
+      animation: pageFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transform-origin: left center;
+    }
+
+    .page-program.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .page-program::before {
+      display: none;
+    }
+
+    .page-program::after {
+      display: none;
+    }
+
+
+
+    .program-header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .program-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 15px;
+    }
+
+    .program-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: #666;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .program-list {
+      list-style: none;
+      margin: 0;
+    }
+
+    .program-item {
+      background: white;
+      margin-bottom: 12px;
+      padding: 16px 18px;
+      border-left: 5px solid #c41e3a;
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      animation: slideInItem 0.6s ease-out both;
+      position: relative;
+    }
+
+    .program-item:nth-child(1) { animation-delay: 0.1s; }
+    .program-item:nth-child(2) { animation-delay: 0.2s; }
+    .program-item:nth-child(3) { animation-delay: 0.3s; }
+    .program-item:nth-child(4) { animation-delay: 0.4s; }
+    .program-item:nth-child(5) { animation-delay: 0.5s; }
+    .program-item:nth-child(6) { animation-delay: 0.6s; }
+    .program-item:nth-child(7) { animation-delay: 0.7s; }
+    .program-item:nth-child(8) { animation-delay: 0.8s; }
+
+    @keyframes slideInItem {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .program-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 4px 12px rgba(196, 30, 58, 0.15);
+      background: linear-gradient(90deg, #fff9f0, white);
+    }
+
+    .program-number {
+      display: inline-block;
+      background: linear-gradient(135deg, #c41e3a, #ff6b6b);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-right: 12px;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(196, 30, 58, 0.3);
+    }
+
+    .program-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #333;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+
+
+    /* Página 3 - Información */
+    .page-info {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, #f0ebe6 0%, #f5f1ed 100%);
+      position: absolute;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      animation: pageFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transform-origin: left center;
+    }
+
+    .page-info.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .page-info::before {
+      display: none;
+    }
+
+    .page-info::after {
+      display: none;
+    }
+
+    @keyframes slideInInfo {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .info-section {
+      margin-bottom: 35px;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .info-section:nth-child(1) { animation-delay: 0.2s; }
+    .info-section:nth-child(2) { animation-delay: 0.4s; }
+    .info-section:nth-child(3) { animation-delay: 0.6s; }
+
+    .info-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #c41e3a;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .info-content {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #444;
+      line-height: 1.7;
+      padding-left: 15px;
+      border-left: 4px solid #c41e3a;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .info-list li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .info-list li:before {
+      content: "★";
+      position: absolute;
+      left: 0;
+      color: #ffd700;
+    }
+
+    .page-wrapper {
+      cursor: grab;
+      perspective: 1200px;
+    }
+
+    .page-wrapper.grabbing {
+      cursor: grabbing;
+    }
+
+    .star-decoration {
+      display: inline-block;
+      margin: 0 10px;
+      animation: twinkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 15px;
+      padding-left: 10px;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroll-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #c41e3a;
+      border-radius: 3px;
+    }
+
+    /* Página 4 - Agradecimiento */
+    .page-thanks {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, #fff0e6 0%, #ffe8d6 50%, #ffd9c3 100%);
+      position: absolute;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      animation: pageFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transform-origin: left center;
+    }
+
+    .page-thanks.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @keyframes slideInThanks {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .emoji-large {
+      font-size: 80px;
+      margin-bottom: 20px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .thanks-header {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #c41e3a;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .thanks-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: #333;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      text-align: justify;
+      max-width: 700px;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    .frase-quote {
+      background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(255, 215, 0, 0.1));
+      border-left: 5px solid #c41e3a;
+      border-right: 5px solid #ffd700;
+      padding: 20px 25px;
+      margin: 30px 0;
+      border-radius: 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: #c41e3a;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      animation: fadeInUp 1s ease-out 0.5s both;
+      position: relative;
+    }
+
+    .frase-quote::before {
+      content: '"';
+      position: absolute;
+      left: 10px;
+      top: -10px;
+      font-size: 50px;
+      color: #ffd700;
+      opacity: 0.3;
+    }
+
+    .thanks-footer {
+      margin-top: 30px;
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+
+    .thanks-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #c41e3a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .thanks-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .design-credit {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    .emoji-row {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .emoji-small {
+      font-size: 40px;
+      animation: spin 4s linear infinite;
+    }
+
+    .emoji-small:nth-child(1) { animation-delay: 0s; }
+    .emoji-small:nth-child(2) { animation-delay: 0.5s; }
+    .emoji-small:nth-child(3) { animation-delay: 1s; }
+    .emoji-small:nth-child(4) { animation-delay: 1.5s; }
+    .emoji-small:nth-child(5) { animation-delay: 2s; }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .heart-pulse {
+      font-size: 35px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    .navigation-buttons {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: rgba(196, 30, 58, 0.15);
+      color: #c41e3a;
+      border: 2px solid #c41e3a;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: none;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(196, 30, 58, 0.25);
+      box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
+    }
+
+    .nav-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page-indicator {
+      display: none;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="page-wrapper" id="pageWrapper">
+    <div class="page-invitation" id="page1">
+     <div class="ribbon-top"><span class="star-decoration">⭐</span> <span id="schoolNameInv">Santa María de los Ángeles</span> <span class="star-decoration">⭐</span>
+     </div>
+     <div class="invitation-content">
+      <h1 class="invitation-title">Invitación</h1>
+      <div class="decorative-element"></div>
+      <p class="invitation-text">La Dirección de la Unidad Educativa <span id="schoolNameTxt">Santa María de los Ángeles</span>, Plantel Docente, Profesora de turno y estudiantes de 6° "C" de Secundaria, tienen el grato honor de invitarles al primer día de la Semana e Iza de Nuestro Pabellón Tricolor, acto a realizarse el día <span id="eventDate">lunes 16 de marzo</span> a horas <span id="eventTime">08:00 a.m.</span> en los predios de la Unidad Educativa.</p>
+      <div class="decorative-element"></div>
+      <p class="footer-text">Agradecemos de antemano su gentil concurrencia.</p>
+     </div>
+     <div class="ribbon-bottom"><span class="star-decoration">✦</span> <span>Primer Día de Iza del Pabellón Tricolor</span> <span class="star-decoration">✦</span>
+     </div>
+    </div><!-- Página 2: Desarrollo -->
+    <div class="page-program" id="page2">
+     <div class="ribbon-top"><span class="star-decoration">✦</span> <span>Programa Oficial</span> <span class="star-decoration">✦</span>
+     </div>
+     <div class="program-header">
+      <h2 class="program-title">Desarrollo</h2>
+      <p class="program-subtitle">Programa de Actividades</p>
+     </div>
+     <div class="scroll-container">
+      <ul class="program-list">
+       <li class="program-item"><span class="program-number">1</span> <span class="program-text">INGRESO DEL PABELLÓN TRICOLOR</span></li>
+       <li class="program-item"><span class="program-number">2</span> <span class="program-text">ORACIÓN DE LA MAÑANA</span></li>
+       <li class="program-item"><span class="program-number">3</span> <span class="program-text">HIMNO NACIONAL DEL ESTADO PLURINACIONAL DE BOLIVIA</span></li>
+       <li class="program-item"><span class="program-number">4</span> <span class="program-text">PALABRAS A CARGO DEL DIRECTOR <span id="directorName">LIC. DAVID COLQUE MAYTA</span></span></li>
+       <li class="program-item"><span class="program-number">5</span> <span class="program-text">ENTREGA DE ARREGLO FLORAL</span></li>
+       <li class="program-item"><span class="program-number">6</span> <span class="program-text">ESPACIO LIBRE</span></li>
+       <li class="program-item"><span class="program-number">7</span> <span class="program-text">SALIDA DE LOS SÍMBOLOS PATRIOS</span></li>
+       <li class="program-item"><span class="program-number">8</span> <span class="program-text">MARCHA FINAL E INGRESO A LAS AULAS</span></li>
+      </ul>
+     </div>
+     <div class="ribbon-bottom"><span class="star-decoration">✦</span> <span>Ceremonia Cívica</span> <span class="star-decoration">✦</span>
+     </div>
+    </div><!-- Página 3: Información -->
+    <div class="page-info" id="page3">
+     <div class="info-section">
+      <h3 class="info-title">📍 Lugar del Evento</h3>
+      <p class="info-content">Unidad Educativa <span id="schoolNameInfo">Santa María de los Ángeles</span> - Predios de la Institución</p>
+     </div>
+     <div class="info-section">
+      <h3 class="info-title">⏰ Horario</h3>
+      <p class="info-content">Inicio: <strong id="infoTime">08:00 a.m.</strong></p>
+      <p class="info-content">Duración aproximada: 45 minutos</p>
+     </div>
+     <div class="info-section">
+      <h3 class="info-title">👥 Participantes</h3>
+      <ul class="info-list">
+       <li>Dirección de la Institución</li>
+       <li>Plantel Docente</li>
+       <li>Estudiantes de 6° "C" de Secundaria</li>
+       <li>Padres y Apoderados</li>
+       <li>Comunidad Educativa</li>
+      </ul>
+     </div>
+    </div><!-- Página 4: Agradecimiento -->
+    <div class="page-thanks" id="page4">
+     <div class="thanks-content">
+      <div class="emoji-large">
+       📚
+      </div>
+      <h2 class="thanks-header">Hecho con Cariño</h2>
+      <div class="emoji-row">
+       <span class="emoji-small">✨</span> <span class="emoji-small">🎓</span> <span class="emoji-small">❤️</span> <span class="emoji-small">🌟</span> <span class="emoji-small">💫</span>
+      </div>
+      <p class="thanks-body">El presente cronograma fue preparado con mucho cariño y dedicación por los estudiantes de la <strong>Promoción 2026 del 6to "C"</strong>, del Colegio Santa María de los Ángeles, turno mañana. Con este pequeño programa queremos expresar nuestro respeto, gratitud y aprecio hacia nuestros profesores, quienes día a día nos guían con paciencia, esfuerzo y vocación en nuestro camino de aprendizaje.</p>
+      <p class="thanks-body">A través de cada actividad presentada, deseamos compartir un momento especial lleno de alegría, compañerismo y reconocimiento por la gran labor que realizan formando a las futuras generaciones.</p>
+      <div class="frase-quote">
+       Un buen maestro no solo enseña materias, sino que inspira sueños, forma valores y deja huellas que duran toda la vida.
+      </div>
+      <div class="thanks-footer">
+       <div style="font-size: 30px; margin-bottom: 15px;">
+        <span class="heart-pulse">❤️</span> <span style="margin: 0 10px; display: inline-block; animation: float 3s ease-in-out infinite;">🙏</span> <span class="heart-pulse">❤️</span>
+       </div>
+       <p class="thanks-signature">Con todo nuestro respeto y cariño,</p>
+       <p class="thanks-subtitle">✦ Promoción 2026 – 6to "C" ✦</p>
+       <p class="design-credit">Diseñado por Deyvid</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Botones de navegación centrales -->
+   <div class="navigation-buttons"><button class="nav-btn" id="prevBtn" onclick="scrollPages(-1)">← Anterior</button> <button class="nav-btn" id="nextBtn" onclick="scrollPages(1)">Siguiente →</button>
+   </div><!-- Indicador de página -->
+   <div class="page-indicator" id="pageIndicator">
+    Página 1 de 4
+   </div>
+   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+   <script>
+    let currentPage = 1;
+    const totalPages = 4;
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let isTransitioning = false;
+    
+    const config = {
+      school_name: "Santa María de los Ángeles",
+      event_date: "lunes 16 de marzo",
+      event_time: "08:00 a.m.",
+      director_name: "LIC. DAVID COLQUE MAYTA"
+    };
+
+    const defaultConfig = {
+      school_name: "Santa María de los Ángeles",
+      event_date: "lunes 16 de marzo",
+      event_time: "08:00 a.m.",
+      director_name: "LIC. DAVID COLQUE MAYTA"
+    };
+
+    function handleSwipe() {
+      if (isTransitioning) return;
+      const diff = touchStartX - touchEndX;
+      const threshold = 50;
+      
+      if (Math.abs(diff) > threshold) {
+        if (diff > 0 && currentPage < totalPages) {
+          // Deslizar a la izquierda = siguiente página
+          currentPage++;
+          updatePageDisplay();
+        } else if (diff < 0 && currentPage > 1) {
+          // Deslizar a la derecha = página anterior
+          currentPage--;
+          updatePageDisplay();
+        }
+      }
+    }
+
+    function scrollPages(direction) {
+      const newPage = currentPage + direction;
+      if (newPage >= 1 && newPage <= totalPages) {
+        currentPage = newPage;
+        updatePageDisplay();
+      }
+    }
+
+    function updatePageDisplay() {
+      isTransitioning = true;
+      // Ocultar todas las páginas
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.remove('active');
+      document.getElementById('page3').classList.remove('active');
+      document.getElementById('page4').classList.remove('active');
+      
+      // Mostrar solo la página actual
+      if (currentPage === 1) {
+        document.getElementById('page1').classList.add('active');
+      } else if (currentPage === 2) {
+        document.getElementById('page2').classList.add('active');
+      } else if (currentPage === 3) {
+        document.getElementById('page3').classList.add('active');
+      } else if (currentPage === 4) {
+        document.getElementById('page4').classList.add('active');
+      }
+
+      // Actualizar indicador de página
+      document.getElementById('pageIndicator').textContent = `Página ${currentPage} de ${totalPages}`;
+
+      // Actualizar estado de botones
+      document.getElementById('prevBtn').disabled = currentPage === 1;
+      document.getElementById('nextBtn').disabled = currentPage === totalPages;
+      
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 600);
+    }
+
+    async function onConfigChange(cfg) {
+      config.school_name = cfg.school_name || defaultConfig.school_name;
+      config.event_date = cfg.event_date || defaultConfig.event_date;
+      config.event_time = cfg.event_time || defaultConfig.event_time;
+      config.director_name = cfg.director_name || defaultConfig.director_name;
+
+      document.getElementById('schoolNameInv').textContent = config.school_name;
+      document.getElementById('schoolNameTxt').textContent = config.school_name;
+      document.getElementById('schoolNameInfo').textContent = config.school_name;
+      document.getElementById('eventDate').textContent = config.event_date;
+      document.getElementById('eventTime').textContent = config.event_time;
+      document.getElementById('directorName').textContent = config.director_name;
+      document.getElementById('infoTime').textContent = config.event_time;
+    }
+
+    const element = {
+      defaultConfig,
+      onConfigChange,
+      mapToCapabilities: () => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (cfg) => new Map([
+        ["school_name", cfg.school_name || defaultConfig.school_name],
+        ["event_date", cfg.event_date || defaultConfig.event_date],
+        ["event_time", cfg.event_time || defaultConfig.event_time],
+        ["director_name", cfg.director_name || defaultConfig.director_name]
+      ])
+    };
+
+    // Agregar transiciones suaves al wrapper
+    window.addEventListener('load', () => {
+      updatePageDisplay();
+      
+      // Event listeners para deslizamiento táctil
+      const pageWrapper = document.getElementById('pageWrapper');
+      pageWrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, false);
+      
+      pageWrapper.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, false);
+      
+      // Event listeners para deslizamiento con ratón
+      let mouseDown = false;
+      pageWrapper.addEventListener('mousedown', (e) => {
+        mouseDown = true;
+        touchStartX = e.clientX;
+      });
+      
+      pageWrapper.addEventListener('mousemove', (e) => {
+        if (mouseDown) {
+          pageWrapper.style.cursor = 'grabbing';
+        }
+      });
+      
+      pageWrapper.addEventListener('mouseup', (e) => {
+        if (mouseDown) {
+          mouseDown = false;
+          touchEndX = e.clientX;
+          handleSwipe();
+          pageWrapper.style.cursor = 'grab';
+        }
+      });
+      
+      pageWrapper.addEventListener('mouseleave', () => {
+        mouseDown = false;
+        pageWrapper.style.cursor = 'grab';
+      });
+    });
+
+    if (window.elementSdk) {
+      window.elementSdk.init(element);
+    }
+  </script>
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dd0bb1721b7b42a',t:'MTc3MzYzMjM2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
